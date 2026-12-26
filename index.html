@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nayan Hazra — Open-Source AI &amp; Agent Security Suite</title>
+  <meta name="description" content="Evidence-driven open-source AI and agent security tools, 40-control governance framework, empirical research, and cybersecurity career guides by Nayan Hazra (CISM).">
+  <meta property="og:title" content="Nayan Hazra — Open-Source AI &amp; Agent Security Suite">
+  <meta property="og:description" content="Four-layer AI agent security testing tools, 40-control governance framework, live browser playgrounds, empirical research, and career guides.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thenayanhazra.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Nayan Hazra home">
+        <span class="brand-mark" aria-hidden="true">NH</span>
+        <span class="brand-name">Nayan Hazra</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#explorer">Architecture</a>
+        <a href="#research">Empirical Research</a>
+        <a href="#projects">Live Tools</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="https://github.com/thenayanhazra" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light and dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">AI &amp; Agent Security · Governance · Empirical Research</p>
+          <h1>Security engineering where AI agents meet production infrastructure.</h1>
+          <p class="hero-lead">
+            An open-source, MIT-licensed security suite built to answer one question with evidence rather than opinion:
+            <strong>is this AI agent platform safe to run, and what should engineering fix first?</strong>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://thenayanhazra.github.io/agentlint/" target="_blank" rel="noopener noreferrer">Launch WASM Linter</a>
+            <a class="btn btn-secondary" href="https://thenayanhazra.github.io/ai-security-governance/" target="_blank" rel="noopener noreferrer">Open Governance Wizard</a>
+            <a class="btn btn-ghost" href="#explorer">Explore 4-Layer Architecture ↓</a>
+          </div>
+          <dl class="hero-stats" aria-label="Portfolio highlights">
+            <div>
+              <dt>4-Layer Assessment</dt>
+              <dd>IaC · Skills · MCP · Prompts</dd>
+            </div>
+            <div>
+              <dt>Governance Framework</dt>
+              <dd>40 Controls · 13 KRIs · OPA/Cedar</dd>
+            </div>
+            <div>
+              <dt>Live Browser Apps</dt>
+              <dd>8 Zero-Install Demos</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="audience-panel" aria-label="Start by role">
+          <h2 class="panel-title">Start by role</h2>
+          <ul class="audience-list">
+            <li>
+              <span class="audience-role">Security &amp; Platform Engineers</span>
+              <p>Lint agent configs in-browser via WebAssembly or scan the live 4-layer vulnerable AI agent lab in one Docker command.</p>
+              <div class="audience-links">
+                <a href="https://thenayanhazra.github.io/agentlint/" target="_blank" rel="noopener noreferrer">agentlint WASM →</a>
+                <a href="https://github.com/thenayanhazra/vulnerable-ai-agent-sandbox" target="_blank" rel="noopener noreferrer">Vulnerable Sandbox →</a>
+              </div>
+            </li>
+            <li>
+              <span class="audience-role">CISOs, Architects &amp; GRC Leads</span>
+              <p>Scope EU AI Act &amp; ISO 42001 risk tiers interactively and review a worked five-stage executive assessment case study.</p>
+              <div class="audience-links">
+                <a href="https://thenayanhazra.github.io/ai-security-governance/" target="_blank" rel="noopener noreferrer">Scoping Wizard →</a>
+                <a href="https://github.com/thenayanhazra/ai-security-assessment/blob/main/docs/end-to-end-case-study.md" target="_blank" rel="noopener noreferrer">Case Study →</a>
+              </div>
+            </li>
+            <li>
+              <span class="audience-role">Security Learners &amp; Job Seekers</span>
+              <p>Build a tailored 90-day study plan across 20 career paths and 40 interview Q&amp;As, then score live roles across 39 ATS boards.</p>
+              <div class="audience-links">
+                <a href="https://thenayanhazra.github.io/security-career-paths/" target="_blank" rel="noopener noreferrer">Career Paths →</a>
+                <a href="https://thenayanhazra.github.io/ai-job-crawler/" target="_blank" rel="noopener noreferrer">AI Job Crawler →</a>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="explorer" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Interactive Architecture Map</p>
+            <h2>Four-layer threat-to-control explorer</h2>
+          </div>
+          <p class="section-desc">
+            Select any layer of an AI agent stack to trace how technical findings roll up through
+            <code>ai-security-assessment</code> into board-level governance controls, KRIs, and regulatory mappings.
+          </p>
+        </div>
+
+        <div class="layer-tabs" role="tablist" aria-label="AI agent security layers">
+          <button class="layer-tab is-active" role="tab" aria-selected="true" id="tab-layer-1" data-layer="layer-1" type="button">
+            <span class="tab-num">01</span>
+            <span class="tab-title">Architecture &amp; IaC</span>
+            <span class="tab-tool">ai-threat-modelling-engine</span>
+          </button>
+          <button class="layer-tab" role="tab" aria-selected="false" id="tab-layer-2" data-layer="layer-2" type="button">
+            <span class="tab-num">02</span>
+            <span class="tab-title">Instruction Files &amp; IDE Rules</span>
+            <span class="tab-tool">agentlint (Rust / WASM)</span>
+          </button>
+          <button class="layer-tab" role="tab" aria-selected="false" id="tab-layer-3" data-layer="layer-3" type="button">
+            <span class="tab-num">03</span>
+            <span class="tab-title">MCP Tool Servers</span>
+            <span class="tab-tool">mcp-adversarial-harness</span>
+          </button>
+          <button class="layer-tab" role="tab" aria-selected="false" id="tab-layer-4" data-layer="layer-4" type="button">
+            <span class="tab-num">04</span>
+            <span class="tab-title">Model &amp; Prompt Resilience</span>
+            <span class="tab-tool">llm-prompt-injection-fuzzer</span>
+          </button>
+          <button class="layer-tab" role="tab" aria-selected="false" id="tab-layer-5" data-layer="layer-5" type="button">
+            <span class="tab-num">05</span>
+            <span class="tab-title">Orchestration &amp; Board Audit</span>
+            <span class="tab-tool">assessment + governance</span>
+          </button>
+        </div>
+
+        <article id="layer-detail" class="layer-detail" role="tabpanel" aria-labelledby="tab-layer-1">
+          <!-- Populated dynamically by app.js -->
+        </article>
+      </div>
+    </section>
+
+    <section id="research" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Published Empirical Evidence</p>
+            <h2>Measured in the wild, reproducible locally</h2>
+          </div>
+          <p class="section-desc">
+            Every study ships with its scanner script, anonymized JSON dataset, methodology, and honest false-positive calibration — zero marketing estimates.
+          </p>
+        </div>
+
+        <div class="research-grid">
+          <article class="research-card">
+            <div class="research-meta">
+              <span class="tag">Study 1 · December 2026</span>
+              <span class="tag tag-muted">agentlint v0.3.0</span>
+            </div>
+            <h3>Public AI Agent Instruction &amp; Config Hygiene</h3>
+            <p>
+              Stratified scan across public GitHub repositories using <code>SKILL.md</code>, <code>AGENTS.md</code>,
+              <code>.cursor/rules/*.mdc</code>, <code>.cursorrules</code>, <code>.claude/settings.json</code>, and MCP configs.
+            </p>
+            <dl class="metric-strip">
+              <div>
+                <dt>76.0%</dt>
+                <dd><code>SKILL.md</code> repos flagged (~4× <code>AGENTS.md</code>)</dd>
+              </div>
+              <div>
+                <dt>10.2%</dt>
+                <dd>Repos with Critical/Error rules (exfil, credentials, zero-width)</dd>
+              </div>
+              <div>
+                <dt>12.0%</dt>
+                <dd>Shared Claude Desktop configs with unpinned MCP sources</dd>
+              </div>
+            </dl>
+            <div class="card-links">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/thenayanhazra/agentlint/blob/main/docs/empirical-study-2026-12.md" target="_blank" rel="noopener noreferrer">Read Full Study</a>
+              <a class="link-inline" href="https://github.com/thenayanhazra/agentlint/blob/main/scripts/corpus_study.py" target="_blank" rel="noopener noreferrer">Reproduce script →</a>
+            </div>
+          </article>
+
+          <article class="research-card">
+            <div class="research-meta">
+              <span class="tag">Study 3 · December 2026</span>
+              <span class="tag tag-muted">mcp-adversarial-harness v0.3.0</span>
+            </div>
+            <h3>Open-Source MCP Server Supply-Chain &amp; Isolation Audit</h3>
+            <p>
+              Three-stage audit across 15 popular open-source MCP server repositories combining static config inspection,
+              hardened <code>--network none --read-only</code> Docker probing, and 90-day coordinated disclosure anonymization.
+            </p>
+            <dl class="metric-strip">
+              <div>
+                <dt>15 / 15</dt>
+                <dd>Audited MCP repos shipped unpinned install directives</dd>
+              </div>
+              <div>
+                <dt>77 · 13</dt>
+                <dd>High <code>SUP-02</code> (<code>npx</code>/<code>uvx</code>) &amp; Medium <code>SUP-03</code> (Docker) hits</dd>
+              </div>
+              <div>
+                <dt>8 / 8</dt>
+                <dd>Live Docker Stage B probe classes verified against sandbox MCP</dd>
+              </div>
+            </dl>
+            <div class="card-links">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/thenayanhazra/mcp-adversarial-harness/blob/main/docs/ecosystem-audit-2026-12.md" target="_blank" rel="noopener noreferrer">Read Scorecard</a>
+              <a class="link-inline" href="https://github.com/thenayanhazra/mcp-adversarial-harness/blob/main/docs/ecosystem-audit.md" target="_blank" rel="noopener noreferrer">Isolation methodology →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Repository &amp; Live App Index</p>
+            <h2>Complete open-source portfolio</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn is-active" data-filter="all" type="button">All (10)</button>
+            <button class="filter-btn" data-filter="suite" type="button">AI Security Suite</button>
+            <button class="filter-btn" data-filter="governance" type="button">Governance &amp; Lab</button>
+            <button class="filter-btn" data-filter="career" type="button">Career &amp; Hiring</button>
+          </div>
+        </div>
+
+        <div id="project-grid" class="project-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Run in Under 60 Seconds</p>
+            <h2>Zero-friction quickstart</h2>
+          </div>
+          <p class="section-desc">
+            Every core tool runs deterministically offline with zero API keys required for evaluation, CI gating, or sandbox demos.
+          </p>
+        </div>
+
+        <div class="quickstart-box">
+          <div class="quickstart-tabs" role="tablist" aria-label="Quickstart methods">
+            <button class="qs-tab is-active" role="tab" aria-selected="true" data-qs="homebrew" type="button">Homebrew (macOS / Linux)</button>
+            <button class="qs-tab" role="tab" aria-selected="false" data-qs="docker" type="button">4-Layer Docker Sandbox</button>
+            <button class="qs-tab" role="tab" aria-selected="false" data-qs="action" type="button">GitHub Action CI Gate</button>
+            <button class="qs-tab" role="tab" aria-selected="false" data-qs="browser" type="button">Zero-Install Browser</button>
+          </div>
+          <div class="quickstart-body">
+            <div class="code-header">
+              <span id="qs-caption" class="code-caption">Install agentlint via signed Homebrew formula and scan your repo</span>
+              <button id="qs-copy" class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code id="qs-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Nayan Hazra</p>
+        <p class="footer-creds">CISM · CDPSE · TOGAF · API Security Architect · ITIL · PRINCE2 · CSM · Six Sigma Green Belt</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/thenayanhazra" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://thenayanhazra.com" target="_blank" rel="noopener noreferrer">thenayanhazra.com</a>
+        <a href="https://x.com/thenayanhazra" target="_blank" rel="noopener noreferrer">X / @thenayanhazra</a>
+        <a href="https://github.com/thenayanhazra/thenayanhazra.github.io" target="_blank" rel="noopener noreferrer">Source (MIT)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
