@@ -16,15 +16,15 @@ tme diff baseline-threats.json current-threats.json --fail-on-regression`,
   },
   "layer-2": {
     title: "Layer 2 — Agent Instruction Files & IDE Rules",
-    subtitle: "Sub-millisecond Rust & WebAssembly static analyser for SKILL.md, AGENTS.md, .cursorrules, CLAUDE.md, Copilot instructions, and MCP configs across 24 security rules with autofix.",
+    subtitle: "Sub-millisecond Rust & WebAssembly static analyser for SKILL.md, AGENTS.md, .cursorrules, CLAUDE.md, Copilot instructions, and MCP configs across 24 rules — available as CLI, VS Code/Cursor extension, pre-commit hook, and stdio MCP server.",
     tool: "agentlint",
     threats: "Invisible zero-width Unicode smuggling (AGT002), system-prompt impersonation (AGT022), credential-path exfiltration combos (AGT042/AGT043), and unpinned MCP commands (AGT060).",
     controls: ["INP-02", "SUP-02", "OWASP LLM01", "ISO 42001 A.6", "EU AI Act Art. 15"],
-    evidence: "Empirical Study 1: 76.0% of public SKILL.md repos flagged; 10.2% of scanned repos triggered Critical or Error rules.",
-    commandLabel: "Install via Homebrew or run in browser (WASM)",
+    evidence: "Empirical Study 1 (n = 480 public repos): 60.0% of SKILL.md repos and 22.6% of mcp.json repos flagged; 10.0% (48/480) hit Critical or Error rules.",
+    commandLabel: "CLI, autofix, pre-commit, or self-auditing MCP server mode",
     command: `brew install thenayanhazra/tap/agentlint
 agentlint scan . --severity warn --format sarif > agentlint.sarif
-agentlint scan --fix SKILL.md`,
+agentlint mcp   # expose scan_content & autofix_content as an MCP server`,
     primaryUrl: "https://thenayanhazra.github.io/agentlint/",
     primaryLabel: "Open WASM Playground",
     repoUrl: "https://github.com/thenayanhazra/agentlint",
@@ -35,7 +35,7 @@ agentlint scan --fix SKILL.md`,
     tool: "MCP Adversarial Harness",
     threats: "Post-approval tool-description rug-pulls, hidden exfiltration directives in tool schemas, URI path traversal in resources, and unpinned npx/Docker supply-chain installs.",
     controls: ["SUP-02", "SUP-03", "ACT-03", "KRI-06", "OWASP Agentic ASI02"],
-    evidence: "Empirical Study 3: 15/15 audited popular open-source MCP servers shipped unpinned install directives (77 SUP-02, 13 SUP-03); Stage B verified inside --network none Docker containers.",
+    evidence: "Empirical Study 3: 15/15 popular MCP repos unpinned (93 findings: 77 SUP-02, 16 SUP-03); 12/15 probed live in isolated Docker (239 tools enumerated, 0 malicious rug-pulls).",
     commandLabel: "Run dynamic MCP audit against a local or containerized server",
     command: `pip install "mcp-adversarial-harness @ git+https://github.com/thenayanhazra/mcp-adversarial-harness"
 mcp-redteam scan --server "python server.py" --format sarif --out mcp.sarif
@@ -60,18 +60,16 @@ python scripts/benchmark.py --pack all --out benchmark.json`,
     repoUrl: "https://github.com/thenayanhazra/llm-prompt-injection-fuzzer",
   },
   "layer-5": {
-    title: "Orchestration, Executive Reporting & Governance",
-    subtitle: "Runs all four tools together via one Docker image, normalizes findings into 10 risk themes, maps them to 40 governance controls and 13 KRIs, and exports executive HTML/PDF reports and auditor packs.",
+    title: "Orchestration, PR Regression Bot & Auditor Evidence Pack",
+    subtitle: "Runs all four tools together via one Docker image, posts sticky PR regression comments, maps findings to 40 controls & 13 KRIs, and exports tamper-evident EU AI Act & ISO/IEC 42001 auditor ZIP bundles.",
     tool: "AI Security Assessment + AI Security Governance",
-    threats: "Disconnected tool outputs that engineers cannot prioritize and boards cannot govern against EU AI Act, ISO 42001, and NIST AI RMF obligations.",
+    threats: "Disconnected tool outputs that engineers cannot prioritize in PRs and boards cannot audit against EU AI Act, ISO/IEC 42001, and NIST AI RMF obligations.",
     controls: ["40 Controls", "13 KRIs", "EU AI Act", "ISO/IEC 42001", "OPA / Cedar / Kyverno"],
-    evidence: "Verified live against vulnerable-ai-agent-sandbox: catches 106 findings (30 critical) across all 4 layers in a single CI run.",
-    commandLabel: "Run the full 4-layer assessment in one Docker command",
-    command: `git clone https://github.com/thenayanhazra/vulnerable-ai-agent-sandbox
-cd vulnerable-ai-agent-sandbox
-docker run --rm --network host -v "$PWD:/work" -w /work \\
-  ghcr.io/thenayanhazra/ai-security-assessment:latest \\
-  run /work/assessment.yaml --out /work/report`,
+    evidence: "Verified live against vulnerable-ai-agent-sandbox: catches 106 findings (30 critical) and exports SHA-256 verified auditor evidence packs.",
+    commandLabel: "Run 4-layer assessment & export EU AI Act / ISO 42001 audit pack",
+    command: `docker run --rm -v "$PWD:/work" ghcr.io/thenayanhazra/ai-security-assessment:latest \\
+  demo --out /work/report
+ai-assess export-audit-pack report/findings.json --out audit-evidence-pack.zip`,
     primaryUrl: "https://thenayanhazra.github.io/ai-security-governance/",
     primaryLabel: "Open Governance Wizard",
     repoUrl: "https://github.com/thenayanhazra/ai-security-assessment",
@@ -82,8 +80,8 @@ const PROJECTS = [
   {
     name: "agentlint",
     category: "suite",
-    stack: "Rust · WASM · Action",
-    desc: "Fast static analyser for SKILL.md, AGENTS.md, IDE rules, and MCP configs with 24 rules, autofix, Homebrew tap, and 176-repo empirical study.",
+    stack: "Rust · WASM · VS Code · MCP",
+    desc: "Fast static analyser for SKILL.md, AGENTS.md, IDE rules, and MCP configs with 24 rules, VS Code/Cursor extension, pre-commit hook, stdio MCP server, and 480-repo empirical study.",
     liveUrl: "https://thenayanhazra.github.io/agentlint/",
     liveLabel: "WASM Playground",
     repoUrl: "https://github.com/thenayanhazra/agentlint",
@@ -92,7 +90,7 @@ const PROJECTS = [
     name: "ai-security-assessment",
     category: "suite",
     stack: "Python · Docker · GHCR",
-    desc: "Four-layer orchestrator combining IaC threat modelling, agentlint, MCP probing, and prompt fuzzing into one executive HTML/PDF/SARIF report.",
+    desc: "Four-layer orchestrator with sticky PR regression comments, executive HTML/PDF/SARIF reports, and tamper-evident EU AI Act & ISO/IEC 42001 auditor evidence packs.",
     liveUrl: "https://thenayanhazra.github.io/ai-security-assessment/",
     liveLabel: "Sample Report",
     repoUrl: "https://github.com/thenayanhazra/ai-security-assessment",
