@@ -163,26 +163,27 @@
         <div class="research-grid">
           <article class="research-card">
             <div class="research-meta">
-              <span class="tag">Study 1 · December 2026</span>
-              <span class="tag tag-muted">agentlint v0.3.0</span>
+              <span class="tag">Study 1 · n = 480 Repos</span>
+              <span class="tag tag-muted">agentlint v0.3.0 · Monthly Tracker</span>
             </div>
             <h3>Public AI Agent Instruction &amp; Config Hygiene</h3>
             <p>
-              Stratified scan across public GitHub repositories using <code>SKILL.md</code>, <code>AGENTS.md</code>,
-              <code>.cursor/rules/*.mdc</code>, <code>.cursorrules</code>, <code>.claude/settings.json</code>, and MCP configs.
+              Stratified scan of <strong>480 unique public GitHub repositories</strong> (473 files across all 8 agent config surfaces:
+              <code>SKILL.md</code>, <code>mcp.json</code>, <code>AGENTS.md</code>, <code>.github/copilot-instructions.md</code>,
+              <code>claude_desktop_config.json</code>, and Cursor/Claude rules).
             </p>
             <dl class="metric-strip">
               <div>
-                <dt>76.0%</dt>
-                <dd><code>SKILL.md</code> repos flagged (~4× <code>AGENTS.md</code>)</dd>
+                <dt>60.0%</dt>
+                <dd><code>SKILL.md</code> repos flagged (36/60); <code>mcp.json</code> at 22.6%</dd>
               </div>
               <div>
-                <dt>10.2%</dt>
-                <dd>Repos with Critical/Error rules (exfil, credentials, zero-width)</dd>
+                <dt>10.0%</dt>
+                <dd>Repos (48/480) with Critical or Error security findings</dd>
               </div>
               <div>
-                <dt>12.0%</dt>
-                <dd>Shared Claude Desktop configs with unpinned MCP sources</dd>
+                <dt>20.2%</dt>
+                <dd>Overall finding rate across 480 repos (12 rules triggered)</dd>
               </div>
             </dl>
             <div class="card-links">
@@ -193,26 +194,26 @@
 
           <article class="research-card">
             <div class="research-meta">
-              <span class="tag">Study 3 · December 2026</span>
+              <span class="tag">Study 3 · Stage A + Stage B</span>
               <span class="tag tag-muted">mcp-adversarial-harness v0.3.0</span>
             </div>
-            <h3>Open-Source MCP Server Supply-Chain &amp; Isolation Audit</h3>
+            <h3>Open-Source MCP Server Supply-Chain &amp; Docker Audit</h3>
             <p>
-              Three-stage audit across 15 popular open-source MCP server repositories combining static config inspection,
-              hardened <code>--network none --read-only</code> Docker probing, and 90-day coordinated disclosure anonymization.
+              Three-stage audit across <strong>15 popular open-source MCP server repositories</strong> combining static supply-chain analysis,
+              live hardened <code>--network none --read-only</code> Docker probing across 12 containers, and 90-day disclosure anonymization.
             </p>
             <dl class="metric-strip">
               <div>
                 <dt>15 / 15</dt>
-                <dd>Audited MCP repos shipped unpinned install directives</dd>
+                <dd>Audited MCP repos shipped unpinned install directives (93 hits)</dd>
               </div>
               <div>
-                <dt>77 · 13</dt>
-                <dd>High <code>SUP-02</code> (<code>npx</code>/<code>uvx</code>) &amp; Medium <code>SUP-03</code> (Docker) hits</dd>
+                <dt>12 / 15</dt>
+                <dd>Real MCP containers probed live inside isolated Docker (0 errors)</dd>
               </div>
               <div>
-                <dt>8 / 8</dt>
-                <dd>Live Docker Stage B probe classes verified against sandbox MCP</dd>
+                <dt>239</dt>
+                <dd>Live MCP tools enumerated (0 malicious rug-pulls observed)</dd>
               </div>
             </dl>
             <div class="card-links">
