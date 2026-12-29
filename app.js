@@ -16,18 +16,18 @@ tme diff baseline-threats.json current-threats.json --fail-on-regression`,
   },
   "layer-2": {
     title: "Layer 2 — Agent Instruction Files & IDE Rules",
-    subtitle: "Sub-millisecond Rust & WebAssembly static analyser for SKILL.md, AGENTS.md, .cursorrules, CLAUDE.md, Copilot instructions, and MCP configs across 24 rules — available as CLI, VS Code/Cursor extension, pre-commit hook, and stdio MCP server.",
+    subtitle: "Sub-millisecond Rust & WebAssembly static analyser for SKILL.md, AGENTS.md, CLAUDE.md, GEMINI.md, Cursor, Windsurf, Cline rules, Copilot instructions, and MCP configs — available as CLI, GitHub Marketplace Action, VS Code/Cursor .vsix extension, pre-commit hook, and stdio MCP server.",
     tool: "agentlint",
-    threats: "Invisible zero-width Unicode smuggling (AGT002), system-prompt impersonation (AGT022), credential-path exfiltration combos (AGT042/AGT043), and unpinned MCP commands (AGT060).",
+    threats: "Invisible zero-width & bidi Unicode smuggling (AGT001/AGT002), system-prompt impersonation (AGT022), credential-path exfiltration combos (AGT042/AGT043), and unpinned MCP commands (AGT060).",
     controls: ["INP-02", "SUP-02", "OWASP LLM01", "ISO 42001 A.6", "EU AI Act Art. 15"],
     evidence: "Empirical Study 1 (n = 480 public repos): 60.0% of SKILL.md repos and 22.6% of mcp.json repos flagged; 10.0% (48/480) hit Critical or Error rules.",
-    commandLabel: "CLI, autofix, pre-commit, or self-auditing MCP server mode",
+    commandLabel: "CLI, scan --fix, pre-commit, or self-auditing MCP server mode",
     command: `brew install thenayanhazra/tap/agentlint
-agentlint scan . --severity warn --format sarif > agentlint.sarif
+agentlint scan --fix . --severity warn
 agentlint mcp   # expose scan_content & autofix_content as an MCP server`,
     primaryUrl: "https://thenayanhazra.github.io/agentlint/",
     primaryLabel: "Open WASM Playground",
-    repoUrl: "https://github.com/thenayanhazra/agentlint",
+    repoUrl: "https://github.com/marketplace/actions/agentlint-ai-config-scanner",
   },
   "layer-3": {
     title: "Layer 3 — MCP Tool Server Red-Teaming",
@@ -61,7 +61,7 @@ python scripts/benchmark.py --pack all --out benchmark.json`,
   },
   "layer-5": {
     title: "Orchestration, PR Regression Bot & Auditor Evidence Pack",
-    subtitle: "Runs all four tools together via one Docker image, posts sticky PR regression comments, maps findings to 40 controls & 13 KRIs, and exports tamper-evident EU AI Act & ISO/IEC 42001 auditor ZIP bundles.",
+    subtitle: "Runs all four tools together via one Docker image or GitHub Marketplace Action, posts sticky PR regression comments, maps findings to 40 controls & 13 KRIs, and exports tamper-evident EU AI Act & ISO/IEC 42001 auditor ZIP bundles.",
     tool: "AI Security Assessment + AI Security Governance",
     threats: "Disconnected tool outputs that engineers cannot prioritize in PRs and boards cannot audit against EU AI Act, ISO/IEC 42001, and NIST AI RMF obligations.",
     controls: ["40 Controls", "13 KRIs", "EU AI Act", "ISO/IEC 42001", "OPA / Cedar / Kyverno"],
@@ -72,7 +72,7 @@ python scripts/benchmark.py --pack all --out benchmark.json`,
 ai-assess export-audit-pack report/findings.json --out audit-evidence-pack.zip`,
     primaryUrl: "https://thenayanhazra.github.io/ai-security-governance/",
     primaryLabel: "Open Governance Wizard",
-    repoUrl: "https://github.com/thenayanhazra/ai-security-assessment",
+    repoUrl: "https://github.com/marketplace/actions/ai-security-assessment",
   },
 };
 
@@ -80,8 +80,8 @@ const PROJECTS = [
   {
     name: "agentlint",
     category: "suite",
-    stack: "Rust · WASM · VS Code · MCP",
-    desc: "Fast static analyser for SKILL.md, AGENTS.md, IDE rules, and MCP configs with 24 rules, VS Code/Cursor extension, pre-commit hook, stdio MCP server, and 480-repo empirical study.",
+    stack: "Rust · WASM · Marketplace · MCP",
+    desc: "Fast static analyser for SKILL.md, AGENTS.md, GEMINI.md, Cursor/Windsurf/Cline rules, and MCP configs with 24 rules, GitHub Marketplace Action, VS Code/Cursor extension, pre-commit hook, stdio MCP server, and 480-repo empirical study.",
     liveUrl: "https://thenayanhazra.github.io/agentlint/",
     liveLabel: "WASM Playground",
     repoUrl: "https://github.com/thenayanhazra/agentlint",
@@ -89,8 +89,8 @@ const PROJECTS = [
   {
     name: "ai-security-assessment",
     category: "suite",
-    stack: "Python · Docker · GHCR",
-    desc: "Four-layer orchestrator with sticky PR regression comments, executive HTML/PDF/SARIF reports, and tamper-evident EU AI Act & ISO/IEC 42001 auditor evidence packs.",
+    stack: "Python · Docker · Marketplace",
+    desc: "Four-layer orchestrator & GitHub Marketplace Action with sticky PR regression comments, executive HTML/PDF/SARIF reports, and tamper-evident EU AI Act & ISO/IEC 42001 auditor evidence packs.",
     liveUrl: "https://thenayanhazra.github.io/ai-security-assessment/",
     liveLabel: "Sample Report",
     repoUrl: "https://github.com/thenayanhazra/ai-security-assessment",
